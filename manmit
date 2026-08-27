@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Manmeet ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}#intro {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: introFade 1.5s ease forwards;
+    animation-delay: 5s;
+}
+
+.introText {
+    font-size: clamp(25px, 7vw, 60px);
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    text-shadow:
+        0 0 10px white,
+        0 0 30px #ff0080,
+        0 0 60px #ff0080;
+    padding: 20px;
+}
+
+@keyframes introFade {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:
+    radial-gradient(circle at center,#4b003f,#100015 50%,#000 100%);
+    font-family:Arial,sans-serif;
+    color:white;
+}<div id="intro">
+    <div class="introText" id="typing"></div>
+</div>
+
+.<audio id="music" loop>
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()">
+    🎵 Music
+</button>
+<div class="container">
+    <div class="card">
+        <div class="bigHeart">❤️</div>
+        <div class="small">FOR MANMEET</div>
+        <div class="love">I LOVE YOU</div>
+        <div class="name">MANMEET</div>
+        <div class="message">
+            You are the most amazing person I have ever met. I am so lucky to have you in my life.
+        </div>
+        <button onclick="surprise()">
+            Surprise Me!
+        </button>
+    </div>
+</div>
+    position:relative;
+}
+
+/* Main Card */
+
+.card{
+    width:90%;
+    max-width:700px;
+    padding:60px 20px;
+    text-align:center;
+
+    background:rgba(255,255,255,0.07);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    border-radius:35px;
+
+    backdrop-filter:blur(15px);
+
+    box-shadow:
+    0 0 30px rgba(255,0,128,.4),
+    inset 0 0 30px rgba(255,255,255,.03);
+
+    animation:float 4s ease-in-out infinite;
+
+    z-index:5;
+}
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+}
+
+/* Heart */
+
+.bigHeart{
+
+    font-size:75px;
+
+    margin-bottom:20px;
+
+    display:inline-block;
+
+    filter:
+    drop-shadow(0 0 15px #ff0080);
+
+    animation:
+    heartbeat 1.2s infinite;
+
+}
+
+@keyframes heartbeat{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    25%{
+        transform:scale(1.25);
+    }
+
+    40%{
+        transform:scale(1);
+    }
+
+    60%{
+        transform:scale(1.15);
+    }
+
+}
+
+/* Small Text */
+
+.small{
+
+    font-size:16px;
+
+    letter-spacing:6px;
+
+    color:#ffd6ed;
+
+    margin-bottom:15px;
+
+}
+
+/* I LOVE YOU */
+
+.love{
+
+    font-size:clamp(45px,10vw,90px);
+
+    font-weight:900;
+
+    letter-spacing:4px;
+
+    background:
+    linear-gradient(
+    90deg,
+    #ff0080,
+    #ffffff,
+    #ff4da6,
+    #ff0080
+    );
+
+    background-size:300%;
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+
+    animation:
+    gradient 4s linear infinite,
+    shake 2.5s ease-in-out infinite;
+
+}
+
+@keyframes gradient{
+
+    0%{
+        background-position:0%;
+    }
+
+    100%{
+        background-position:300%;
+    }
+
+}
+
+@keyframes shake{
+
+    0%,100%{
+        transform:translateX(0) rotate(0);
+    }
+
+    20%{
+        transform:translateX(-10px) rotate(-2deg);
+    }
+
+    40%{
+        transform:translateX(10px) rotate(2deg);
+    }
+
+    60%{
+        transform:translateX(-7px) rotate(-1deg);
+    }
+
+    80%{
+        transform:translateX(7px) rotate(1deg);
+    }
+
+}
+
+/* MANMEET */
+
+.name{
+
+    margin-top:10px;
+
+    font-size:clamp(40px,9vw,75px);
+
+    font-weight:bold;
+
+    letter-spacing:5px;
+
+    animation:
+    glow 2s ease-in-out infinite alternate,
+    scale 4s ease-in-out infinite;
+
+}
+
+.name {
+    margin-top: 10px;
+
+    font-size: clamp(40px, 9vw, 75px);
+
+    font-weight: bold;
+
+    letter-spacing: 8px;
+
+    opacity: 0;
+
+    transform: scale(0.3);
+
+    filter: blur(12px);
+
+    animation: nameReveal 2.5s ease-out forwards;
+
+    animation-delay: 1.5s;
+}
+
+@keyframes nameReveal {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+        filter: blur(15px);
+
+        text-shadow:
+        0 0 0 transparent;
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+        filter: blur(0);
+
+        text-shadow:
+        0 0 20px white,
+        0 0 50px #ff0080;
+    }
+
+    75% {
+        transform: scale(0.95);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+
+        text-shadow:
+        0 0 15px white,
+        0 0 35px #ff0080,
+        0 0 70px #ff0080;
+    }
+}
+/* Message */
+
+.message{
+
+    margin-top:25px;
+
+    font-size:17px;
+
+    line-height:1.7;
+
+    color:#ffe5f2;
+
+}
+
+/* Button */
+
+button{
+
+    margin-top:25px;
+
+    padding:14px 30px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:
+    linear-gradient(
+    45deg,
+    #ff0080,
+    #ff4da6
+    );
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 0 25px rgba(255,0,128,.6);
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    transform:scale(1.1);
+
+}
+
+/* Floating Hearts */
+
+.heart{
+
+    position:absolute;
+
+    bottom:-50px;
+
+    font-size:25px;
+
+    animation:up linear infinite;
+
+    opacity:0;
+
+}
+
+@keyframes up{
+
+    0%{
+
+        transform:
+        translateY(0)
+        scale(.5)
+        rotate(0);
+
+        opacity:0;
+
+    }
+
+    15%{
+        opacity:1;
+    }
+
+    50%{
+
+        transform:
+        translateY(-50vh)
+        translateX(80px)
+        scale(1.2)
+        rotate(180deg);
+
+    }
+
+    100%{
+
+        transform:
+        translateY(-120vh)
+        translateX(-100px)
+        scale(.7)
+        rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}
+
+/* Stars */
+
+.star{
+
+    position:absolute;
+
+    width:3px;
+
+    height:3px;
+
+    background:white;
+
+    border-radius:50%;
+
+    box-shadow:0 0 10px white;
+
+    animation:twinkle 2s infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+    from{
+        opacity:.2;
+        transform:scale(.5);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1.5);
+    }
+
+}#musicBtn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+
+    z-index: 10000;
+
+    margin: 0;
+
+    padding: 10px 18px;
+
+    font-size: 14px;
+
+    background: rgba(255,255,255,0.1);
+
+    border: 1px solid rgba(255,255,255,0.3);
+
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0 0 15px rgba(255,0,128,0.4);
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+<!-- Floating Hearts -->
+
+<div class="heart" style="left:5%;animation-duration:7s;">❤️</div>
+
+<div class="heart" style="left:15%;animation-duration:9s;animation-delay:2s;">💗</div>
+
+<div class="heart" style="left:25%;animation-duration:6s;animation-delay:1s;">💕</div>
+
+<div class="heart" style="left:40%;animation-duration:8s;animation-delay:3s;">❤️</div>
+
+<div class="heart" style="left:55%;animation-duration:7s;">💖</div>
+
+<div class="heart" style="left:70%;animation-duration:10s;animation-delay:2s;">💗</div>
+
+<div class="heart" style="left:85%;animation-duration:8s;">💕</div>
+
+
+<!-- Stars -->
+
+<div class="star" style="left:10%;top:15%;"></div>
+
+<div class="star" style="left:20%;top:30%;"></div>
+
+<div class="star" style="left:80%;top:20%;"></div>
+
+<div class="star" style="left:90%;top:45%;"></div>
+
+<div class="star" style="left:70%;top:75%;"></div>
+
+<div class="star" style="left:15%;top:80%;"></div>
+
+
+<!-- Main -->
+
+<div class="card">
+
+<div class="bigHeart">
+❤️
+</div>
+
+<div class="small">
+JUST FOR YOU
+</div>
+
+<div class="love">
+I LOVE YOU
+</div>
+
+<div class="name">
+MANMEET
+</div>
+
+<div class="message">
+
+You are not just a part of my life... ❤️
+
+<br>
+
+You are the most beautiful chapter of it. ✨
+
+<br><br>
+
+<b>Forever & Always, Manmeet 💕</b>
+
+</div>
+
+<button onclick="surprise()">
+Click For A Surprise 💖
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+const text = "Hey Manmeet... ❤️";
+const typing = document.getElementById("typing");
+
+let index = 0;
+
+function typeText() {
+
+    if (index < text.length) {
+
+        typing.innerHTML += text.charAt(index);
+
+        index++;
+
+        setTimeout(typeText, 120);
+
+    }
+
+}
+
+typeText();
+function surprise() {
+
+    for (let i = 0; i < 80; i++) {
+
+        let particle = document.createElement("div");
+
+        particle.innerHTML =
+            ["❤️","💖","💕","💗","✨","⭐"]
+            [Math.floor(Math.random() * 6)];
+
+        particle.style.position = "fixed";
+        particle.style.left = "50%";
+        particle.style.top = "50%";
+        particle.style.fontSize =
+            (15 + Math.random() * 30) + "px";
+
+        particle.style.zIndex = "9999";
+        particle.style.pointerEvents = "none";
+
+        document.body.appendChild(particle);
+
+        let angle = Math.random() * Math.PI * 2;
+
+        let distance = 100 + Math.random() * 500;
+
+        let x = Math.cos(angle) * distance;
+        let y = Math.sin(angle) * distance;
+
+        particle.animate(
+            [
+                {
+                    transform:
+                    "translate(-50%, -50%) scale(0)",
+                    opacity: 1
+                },
+
+                {
+                    transform:
+                    `translate(
+                        calc(-50% + ${x}px),
+                        calc(-50% + ${y}px)
+                    )
+                    scale(1.5)
+                    rotate(360deg)`,
+
+                    opacity: 0
+                }
+            ],
+
+            {
+                duration: 1800 + Math.random() * 1500,
+                easing: "cubic-bezier(.17,.67,.83,.67)"
+            }
+        );
+
+        setTimeout(() => {
+            particle.remove();
+        }, 3500);
+    }
+
+    // Message change
+
+    document.querySelector(".message").innerHTML =
+        "MANMEET ❤️<br><br>" +
+        "You are my favorite person ✨<br>" +
+        "My happiest chapter 💖<br><br>" +
+        "<b>I LOVE YOU ❤️</b>";
+}function toggleMusic() {
+
+    const music = document.getElementById("music");
+    const button = document.getElementById("musicBtn");
+
+    if (music.paused) {
+
+        music.play();
+
+        button.innerHTML = "🔊 Music ON";
+
+    } else {
+
+        music.pause();
+
+        button.innerHTML = "🔇 Music OFF";
+
+    }
+}
+
+</script>
+
+</body>
+
+</html>
